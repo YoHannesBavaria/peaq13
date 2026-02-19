@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { Sora, Space_Grotesk } from "next/font/google";
+import { DM_Sans, Playfair_Display } from "next/font/google";
 import { Navigation } from "@/components/navigation";
 import { getSiteContent } from "@/lib/content";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair-display",
   subsets: ["latin"],
+  weight: ["400", "600", "700", "800", "900"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "peaq13 - award concept edition",
-  description: "Award-style concept redesign of peaq.ch with complete migrated menu and content.",
+  title: "peaq13 - Award Concept Relaunch",
+  description: "High-concept relaunch with full legacy route parity, rich media, and expressive interaction design.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -24,11 +25,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${sora.variable} ${spaceGrotesk.variable}`}>
-        <Navigation menu={content.menu} pages={content.pages} />
+      <body className={`${playfairDisplay.variable} ${dmSans.variable}`}>
+        <Navigation menuItems={content.menuItems} />
         {children}
       </body>
     </html>
   );
 }
-
