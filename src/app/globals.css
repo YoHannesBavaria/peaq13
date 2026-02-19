@@ -467,6 +467,25 @@ h3 {
   gap: 0.85rem;
 }
 
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  background: rgba(13, 19, 39, 0.82);
+  padding: 1rem;
+  color: #b7c6ef;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.empty-state a {
+  display: inline-block;
+  margin-top: 0.55rem;
+  color: #81e7ff;
+  font-weight: 700;
+}
+
 .solution-hero {
   display: grid;
   gap: 1rem;
